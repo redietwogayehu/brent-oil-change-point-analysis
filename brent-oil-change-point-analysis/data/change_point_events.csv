@@ -1,0 +1,15 @@
+Date,Event,Category,Description,Expected_Impact
+1990-08-02,Gulf War begins,Geopolitical Conflict,Iraq invasion of Kuwait created supply uncertainty in global oil markets,Price increase due to supply risk
+1997-07-01,Asian Financial Crisis,Economic Shock,Financial crisis reduced global demand expectations for oil,Price decline
+2001-09-11,September 11 Attacks,Geopolitical Event,Global uncertainty affected energy markets and economic activity,Short-term volatility increase
+2003-03-20,Iraq War,Economic and Geopolitical Shock,Military conflict created concerns about Middle East oil supply,Price increase and volatility
+2008-09-15,Global Financial Crisis,Economic Shock,Financial market collapse reduced global oil demand,Sharp price decline
+2011-03-11,Fukushima Nuclear Disaster,Energy Market Shock,Nuclear shutdown increased uncertainty in global energy demand and supply,Market volatility
+2014-11-27,OPEC Production Decision,OPEC Policy,OPEC decided not to cut production despite oversupply concerns,Major Brent price decline
+2016-11-30,OPEC Production Cut Agreement,OPEC Policy,OPEC members agreed to reduce production to stabilize prices,Price recovery
+2018-05-08,US Withdrawal from Iran Nuclear Deal,Sanctions,Potential Iranian oil supply reduction increased market uncertainty,Price increase
+2020-03-11,COVID-19 Pandemic,Global Crisis,Worldwide lockdowns caused unprecedented oil demand collapse,Extreme price decline and volatility
+2020-04-20,Negative Oil Price Event,Market Shock,Extreme oversupply caused WTI futures prices to become negative,High volatility period
+2022-02-24,Russia Ukraine War,Geopolitical Conflict,Conflict created major concerns about global energy supply,Sharp price increase
+2022-03-08,US Ban on Russian Oil Imports,Sanctions,Energy sanctions increased supply concerns,Price increase
+2022-07-01,Global Inflation and Recession Concerns,Economic Shock,High inflation increased fears of economic slowdown and lower demand,Price pressure
