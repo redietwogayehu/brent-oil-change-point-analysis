@@ -5,3 +5,10 @@ __pycache__/
 .DS_Store
 .env
 *.log
+
+# React
+node_modules/
+dist/
+
+# Mac
+.DS_Store
