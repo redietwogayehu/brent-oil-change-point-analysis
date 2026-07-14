@@ -1,0 +1,31 @@
+Event,Date,Before_Average,After_Average,Impact_Percentage
+Gulf War,1990-08-07,17.21,51.55,199.61
+Gulf War Follow-up,1991-01-17,18.98,51.83,173.02
+Asian Financial Crisis,1997-12-30,18.59,61.15,228.88
+Market Adjustment,1999-08-10,17.92,64.43,259.61
+Iraq War,2003-12-30,20.17,73.31,263.46
+Market Adjustment,2004-07-28,20.65,74.58,261.12
+Market Adjustment,2005-06-17,21.94,76.05,246.63
+Oil Market Regime Shift,2007-05-21,25.85,77.73,200.64
+Oil Market Regime Shift,2007-10-25,26.89,77.82,189.43
+Global Financial Crisis,2008-04-14,28.37,77.28,172.43
+Global Financial Crisis,2008-09-04,30.12,76.00,152.32
+Global Financial Crisis Recovery,2008-10-16,30.45,75.87,149.14
+Market Recovery,2009-05-22,30.93,77.08,149.22
+Market Recovery,2009-10-14,31.58,77.36,144.97
+Oil Market Adjustment,2010-12-01,33.79,77.31,128.80
+Fukushima Disaster,2011-02-18,34.35,76.97,124.07
+Oil Market Decline,2012-05-16,38.22,72.66,90.11
+OPEC Price Decline,2014-09-09,44.12,62.73,42.19
+OPEC Production Decision,2014-12-03,44.48,62.02,39.43
+Oil Market Decline,2015-08-05,44.80,62.39,39.25
+OPEC Production Cut Preparation,2016-05-11,44.70,64.91,45.20
+Oil Market Recovery,2017-10-18,44.96,69.17,53.86
+Iran Nuclear Deal Withdrawal,2018-04-11,45.27,69.59,53.74
+Iran Sanctions Impact,2018-11-09,45.84,68.67,49.79
+COVID-19 Pandemic,2020-03-10,46.54,71.47,53.55
+Oil Price Crash Recovery,2020-05-15,46.41,74.93,61.45
+Post-COVID Recovery,2021-01-07,46.34,86.24,86.10
+Post-COVID Recovery,2021-06-02,46.54,92.37,98.47
+Russia Ukraine War,2022-02-07,47.16,105.52,123.75
+Energy Market Shift,2022-08-12,48.10,93.58,94.57
