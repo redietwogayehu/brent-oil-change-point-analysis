@@ -2,28 +2,35 @@
 
 ## Project Overview
 
-This project analyzes how major geopolitical, economic, and energy-market events influence Brent crude oil prices.
+This project analyzes structural changes (change points) in Brent crude oil prices and investigates how major geopolitical, economic, and energy-market events influence oil price behavior.
 
-The objective is to identify structural changes (change points) in Brent oil prices and investigate their relationship with major events such as:
+The project was developed for **Birhan Energies** to provide data-driven insights for investors, policymakers, and energy-sector stakeholders.
 
-* Geopolitical conflicts
-* OPEC production decisions
-* Economic crises
-* International sanctions
-* Global energy disruptions
+The main objectives are:
 
-The analysis is conducted for Birhan Energies to provide data-driven insights that support investors, policymakers, and energy-sector stakeholders.
+- Identify structural breaks in Brent oil prices.
+- Detect significant market regime changes.
+- Analyze price behavior before and after major events.
+- Quantify event-driven price impacts.
+- Provide an interactive dashboard for exploring results.
 
 ---
 
 # Business Objective
 
-Oil prices are highly volatile and affected by global political and economic developments. This project aims to:
+Brent crude oil prices are influenced by global events such as:
 
-1. Identify significant structural breaks in Brent oil prices.
-2. Quantify the magnitude of price changes around major events.
-3. Associate detected changes with possible market drivers.
-4. Provide interactive visualization tools for stakeholder analysis.
+- Geopolitical conflicts
+- OPEC production decisions
+- Economic crises
+- International sanctions
+- Energy market disruptions
+
+This project helps answer:
+
+- When did major structural changes occur?
+- Which events correspond with significant price movements?
+- How large was the impact of these events?
 
 ---
 
@@ -31,88 +38,244 @@ Oil prices are highly volatile and affected by global political and economic dev
 
 ## Brent Oil Prices
 
-Source dataset:
+Source:
 
-`data/BrentOilPrices.csv`
+
+data/BrentOilPrices.csv
+
 
 Description:
 
-* Daily Brent oil prices
-* Period: May 20, 1987 – September 30, 2022
-* Variables:
+| Column | Description |
+|---|---|
+| Date | Trading date |
+| Price | Brent crude oil price (USD/barrel) |
 
-| Column | Description                        |
-| ------ | ---------------------------------- |
-| Date   | Trading date                       |
-| Price  | Brent crude oil price (USD/barrel) |
+Period:
+
+
+May 20, 1987 - September 30, 2022
+
+
+Additional datasets:
+
+
+data/oil_market_events.csv
+data/event_impact_analysis.csv
+
 
 ---
 
 # Project Structure
 
-```
+
 brent-oil-change-point-analysis/
 
+│
 ├── data/
-│   ├── BrentOilPrices.csv
-│   ├── oil_market_events.csv
-│   └── final_change_point_analysis.csv
-
+│ ├── BrentOilPrices.csv
+│ ├── oil_market_events.csv
+│ ├── event_impact_analysis.csv
+│ └── final_change_point_analysis.csv
+│
 ├── notebooks/
-│   ├── 01_eda.ipynb
-│   └── 02_change_point_model.ipynb
-
+│ ├── 01_eda.ipynb
+│ └── 02_change_point_model.ipynb
+│
 ├── src/
-│   ├── data_loader.py
-│   ├── preprocessing.py
-│   ├── eda.py
-│   └── bayesian_model.py
-
+│ ├── data_loader.py
+│ ├── preprocessing.py
+│ ├── eda.py
+│ └── bayesian_model.py
+│
 ├── dashboard/
-
+│
+│ ├── backend/
+│ │ ├── app.py
+│ │ └── requirements.txt
+│ │
+│ └── frontend/
+│ ├── src/
+│ ├── package.json
+│ └── vite.config.js
+│
 ├── reports/
-│   ├── interim_report.md
-│   └── final_report.md
-
+│
 ├── requirements.txt
 └── README.md
-```
+
 
 ---
 
 # Analysis Workflow
 
-The project follows the following workflow:
+## 1. Exploratory Data Analysis
 
-1. Data Loading
+Performed:
 
-   * Import Brent oil price data.
-   * Convert dates into datetime format.
-   * Validate data quality.
+- Data quality validation
+- Date conversion
+- Trend analysis
+- Volatility analysis
+- Log return calculation
+- Stationarity testing using Augmented Dickey-Fuller test
 
-2. Exploratory Data Analysis
+---
 
-   * Analyze historical trends.
-   * Examine volatility patterns.
-   * Calculate log returns.
-   * Perform stationarity testing.
+## 2. Bayesian Change Point Modeling
 
-3. Change Point Modeling
+Implemented Bayesian change point detection using:
 
-   * Apply Bayesian change point detection using PyMC.
-   * Identify structural breaks.
-   * Estimate before and after price regimes.
+- PyMC
+- Bayesian inference
+- MCMC sampling
+- ArviZ diagnostics
 
-4. Event Association Analysis
+The model identifies periods where Brent oil prices transition into new market regimes.
 
-   * Compare detected change points with major global events.
-   * Quantify price impact.
+---
 
-5. Dashboard Development
+## 3. Event Impact Analysis
 
-   * Build Flask APIs.
-   * Create React visualizations.
-   * Provide interactive exploration.
+Major events were compared with detected market changes.
+
+Examples:
+
+| Event | Impact |
+|---|---:|
+| Gulf War | +65.31% |
+| Global Financial Crisis | -21.31% |
+| Fukushima Disaster | +15.26% |
+| OPEC Production Decision | -29.10% |
+| COVID-19 Pandemic | -57.53% |
+| Oil Price Crash Recovery | +86.73% |
+| Russia Ukraine War | +24.30% |
+
+---
+
+# Interactive Dashboard
+
+The project includes a Flask + React dashboard for exploring:
+
+- Brent oil price trends
+- Major market events
+- Event price impacts
+
+## Dashboard Architecture
+
+
+React Frontend
+|
+|
+Flask REST API
+|
+|
+CSV Analysis Results
+
+
+---
+
+# Backend API
+
+The Flask backend provides three APIs.
+
+## Oil Prices
+
+Endpoint:
+
+
+GET /prices
+
+
+Returns historical Brent oil prices.
+
+---
+
+## Market Events
+
+Endpoint:
+
+
+GET /events
+
+
+Returns major geopolitical and economic events.
+
+---
+
+## Event Impact
+
+Endpoint:
+
+
+GET /impact
+
+
+Returns before/after event price analysis.
+
+---
+
+# Running the Dashboard
+
+## Backend
+
+Navigate:
+
+
+cd dashboard/backend
+
+
+Activate environment:
+
+
+source ../../.venv/bin/activate
+
+
+Install dependencies:
+
+
+pip install -r requirements.txt
+
+
+Run Flask:
+
+
+python app.py
+
+
+Backend runs:
+
+
+http://127.0.0.1:5000
+
+
+---
+
+## Frontend
+
+Open another terminal:
+
+
+cd dashboard/frontend
+
+
+Install dependencies:
+
+
+npm install
+
+
+Start React application:
+
+
+npm run dev
+
+
+Frontend runs:
+
+
+http://localhost:5173
+
 
 ---
 
@@ -120,97 +283,69 @@ The project follows the following workflow:
 
 ## Programming
 
-* Python 3.11
-* Pandas
-* NumPy
-* Matplotlib
-* Statsmodels
+- Python 3.11
+- Pandas
+- NumPy
+- Matplotlib
+- Statsmodels
 
 ## Statistical Modeling
 
-* PyMC
-* ArviZ
-* Bayesian inference
-* MCMC sampling
+- PyMC
+- ArviZ
+- Bayesian Change Point Detection
+- MCMC Sampling
+
+## Dashboard
+
+Backend:
+
+- Flask
+- Flask-CORS
+
+Frontend:
+
+- React
+- Vite
+- Axios
+- Recharts
 
 ## Development
 
-* Jupyter Notebook
-* GitHub
-* Flask
-* React
-
----
-
-# Interim Progress
-
-Completed:
-
-✅ Data preparation
-✅ Exploratory data analysis
-✅ Log return calculation
-✅ Stationarity testing using ADF test
-✅ Event dataset preparation
-✅ Bayesian change point modeling
-✅ Initial event impact analysis
+- Git
+- GitHub
+- Jupyter Notebook
 
 ---
 
 # Initial Findings
 
-The analysis identified several structural breaks in Brent oil prices.
+The analysis identified multiple structural breaks associated with major global events.
 
-Examples:
+Key observations:
 
-| Event                    |  Impact |
-| ------------------------ | ------: |
-| Gulf War                 | +65.31% |
-| Global Financial Crisis  | -21.31% |
-| Fukushima Disaster       | +15.26% |
-| OPEC Production Decision | -29.10% |
-| COVID-19 Pandemic        | -57.53% |
-| Oil Price Crash Recovery | +86.73% |
-| Russia Ukraine War       | +24.30% |
+- Geopolitical conflicts increased uncertainty and caused price spikes.
+- Economic crises caused significant demand-driven declines.
+- OPEC decisions created major market regime shifts.
+- COVID-19 produced the largest observed market disruption.
 
 ---
 
-# How to Run
+# Future Improvements
 
-Create environment:
+Potential improvements:
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run notebooks:
-
-```bash
-jupyter notebook
-```
-
----
-
-# Future Work
-
-Future improvements include:
-
-* Adding macroeconomic indicators
-* Including production and demand variables
-* Comparing Bayesian models
-* Developing interactive stakeholder dashboard
-* Exploring VAR and Markov Switching models
+- Add macroeconomic indicators.
+- Include production and demand variables.
+- Compare Bayesian models.
+- Add real-time oil price data.
+- Deploy dashboard using cloud infrastructure.
+- Explore VAR and Markov Switching models.
 
 ---
 
 # Author
 
-Rediet Wogayehu
+**Rediet Wogayehu**
 
 Brent Oil Change Point Analysis Project
